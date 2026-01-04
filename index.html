@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Komfo Anokye Teaching Hospital — Personal Records Form</title>
+
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+          <img src="assets/logo-placeholder.svg" alt="KATH logo" width="48" height="48" class="d-inline-block align-text-top">
+          <div>
+            <div class="fw-bold text-primary mb-0">Komfo Anokye Teaching Hospital</div>
+            <small class="text-muted">Personal Records Form</small>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#form-section">Form</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#help">Help</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <!-- Progress bar / step labels -->
+      <div class="mb-4">
+        <div class="d-flex justify-content-between mb-1">
+          <small class="text-muted">Step <span id="current-step">1</span> of <span id="total-steps">4</span></small>
+          <small class="text-muted" id="step-title">Personal Information</small>
+        </div>
+        <div class="progress" style="height:10px;">
+          <div id="form-progress" class="progress-bar" role="progressbar" style="width:25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div class="d-flex justify-content-between mt-2 small text-muted">
+          <div>Personal Info</div>
+          <div>Job & Admin</div>
+          <div>Professional</div>
+          <div>References</div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 id="form-section" class="card-title h4 text-primary">Personal Records Form</h2>
+          <p class="text-muted mb-4">Please complete this form to apply for positions at KATH. Ensure all required fields are filled before submission.</p>
+
+          <!-- Multi-step form -->
+          <form id="personal-records-form">
+            <div id="subsectionNav" class="mb-3"></div>
+
+            <!-- STEP 1: Personal Information (Sections A & B) -->
+            <div class="form-step active" data-step="0">
+              <!-- Section A: Personal History -->
+              <div class="sub-section" data-section="A">
+                <label class="section-header d-block mb-2">A. PERSONAL HISTORY</label>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">Staff ID (Old)</label>
+                    <input type="text" class="form-control" id="staffIdOld">
+                    <label class="form-label mt-2">Staff ID (New)</label>
+                    <input type="text" class="form-control" id="staffIdNew">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">File No.</label>
+                    <input type="text" class="form-control" id="fileNo">
+                    <label class="form-label mt-2">PIN</label>
+                    <input type="text" class="form-control" id="pin">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">Voter's ID / Ghana Card</label>
+                    <input type="text" class="form-control" id="votersId">
+                    <label class="form-label mt-2">Other ID</label>
+                    <input type="text" class="form-control" id="otherId">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12 mb-3">
+                    <label class="form-label">NAME IN FULL (BLOCK LETTERS)</label>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="nameSurname" class="form-label">Surname</label>
+                    <input type="text" class="form-control" id="nameSurname">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="nameFirst" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="nameFirst">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="nameOther" class="form-label">Other Names</label>
+                    <input type="text" class="form-control" id="nameOther">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="maidenName" class="form-label">Maiden Name</label>
+                    <input type="text" class="form-control" id="maidenName">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="numChildren" class="form-label">No. of Children</label>
+                    <input type="number" class="form-control" id="numChildren" min="0">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label">Gender</label>
+                    <div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender" id="gMale" value="Male">
+                        <label class="form-check-label" for="gMale">Male</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender" id="gFemale" value="Female">
+                        <label class="form-check-label" for="gFemale">Female</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="maritalStatus" class="form-label">Marital Status</label>
+                    <select id="maritalStatus" class="form-select">
+                      <option selected>Select...</option>
+                      <option>Single</option>
+                      <option>Married</option>
+                      <option>Divorced</option>
+                      <option>Widowed</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="dob" class="form-label">Date of Birth</label>
+                    <input type="date" class="form-control" id="dob">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="countryOfBirth" class="form-label">Country of Birth</label>
+                    <input type="text" class="form-control" id="countryOfBirth">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="placeOfBirth" class="form-label">Place of Birth</label>
+                    <input type="text" class="form-control" id="placeOfBirth">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="birthRegion" class="form-label">Birth Region</label>
+                    <input type="text" class="form-control" id="birthRegion">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="birthDistrict" class="form-label">Birth District</label>
+                    <input type="text" class="form-control" id="birthDistrict">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-3 mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="title">
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label for="religion" class="form-label">Religion</label>
+                    <input type="text" class="form-control" id="religion">
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label for="denomination" class="form-label">Denomination</label>
+                    <input type="text" class="form-control" id="denomination">
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label for="homeTown" class="form-label">Home Town</label>
+                    <input type="text" class="form-control" id="homeTown">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="directorate" class="form-label">Directorate</label>
+                    <input type="text" class="form-control" id="directorate">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="directorateDate" class="form-label">Directorate Date</label>
+                    <input type="month" class="form-control" id="directorateDate">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="unit" class="form-label">Unit</label>
+                    <input type="text" class="form-control" id="unit">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="unitDate" class="form-label">Unit Date</label>
+                    <input type="month" class="form-control" id="unitDate">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="nationality" class="form-label">Nationality</label>
+                    <input type="text" class="form-control" id="nationality">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="basicQualification" class="form-label">Basic Qualification</label>
+                    <input type="text" class="form-control" id="basicQualification">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="disability" class="form-label">Disability</label>
+                    <input type="text" class="form-control" id="disability">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="race" class="form-label">Race</label>
+                    <input type="text" class="form-control" id="race">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="tribe" class="form-label">Tribe</label>
+                    <input type="text" class="form-control" id="tribe">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="fathersName" class="form-label">Father's Name</label>
+                    <input id="fathersName" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="fatherTel" class="form-label">Father's Tel No.</label>
+                    <input id="fatherTel" class="form-control" type="tel">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="mothersName" class="form-label">Mother's Name</label>
+                    <input id="mothersName" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="motherTel" class="form-label">Mother's Tel No.</label>
+                    <input id="motherTel" class="form-control" type="tel">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section B: Personal Contact -->
+              <div class="sub-section d-none" data-section="B">
+                <label class="section-header d-block mb-2">B. PERSONAL CONTACT</label>
+
+                <div class="row mb-2">
+                  <div class="col-12 mb-3">
+                    <label for="postalAddress" class="form-label">1. POSTAL ADDRESS</label>
+                    <textarea id="postalAddress" name="postalAddress" class="form-control" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <div class="row mb-2">
+                  <div class="col-md-3 mb-3">
+                    <label for="region" class="form-label">2. REGION</label>
+                    <input id="region" name="region" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="city" class="form-label">CITY / TOWN</label>
+                    <input id="city" name="city" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label for="country" class="form-label">COUNTRY</label>
+                    <input id="country" name="country" class="form-control" type="text" value="Ghana">
+                  </div>
+                </div>
+
+                <div class="row mb-2">
+                  <div class="col-md-6 mb-3">
+                    <label for="mobileNumber" class="form-label">3. MOBILE NO.</label>
+                    <input id="mobileNumber" name="mobileNumber" class="form-control" type="tel" placeholder="e.g., +233...">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="altNumber" class="form-label">ALTERNATE</label>
+                    <input id="altNumber" name="altNumber" class="form-control" type="tel">
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-12 mb-3">
+                    <label for="email" class="form-label">4. E-MAIL ADDRESS</label>
+                    <input type="email" name="email" class="form-control" id="email" placeholder="name@example.com">
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-12 mb-2">
+                    <label class="form-label">5. RESIDENTIAL ADDRESS</label>
+                    <input id="res_house" name="res_house" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-3 mb-2">
+                    <label for="res_house" class="form-label">HOUSE NO.</label>
+                    <input id="res_house" name="res_house" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-7 mb-2">
+                    <label for="res_street" class="form-label">STREET NAME</label>
+                    <input id="res_street" name="res_street" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-2 mb-2">
+                    <label for="res_region" class="form-label">REGION</label>
+                    <input id="res_region" name="res_region" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mt-2">
+                    <label for="res_city" class="form-label">CITY / TOWN</label>
+                    <input id="res_city" name="res_city" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mt-2">
+                    <label for="res_country" class="form-label">COUNTRY</label>
+                    <input id="res_country" name="res_country" class="form-control" type="text" value="Ghana">
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-12 mb-2">
+                    <label class="form-label">6. DRIVING LICENSE INFORMATION</label>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="licenseType" class="form-label">LICENSE TYPE</label>
+                    <input id="licenseType" name="licenseType" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="licenseNo" class="form-label">LICENSE NO.</label>
+                    <input id="licenseNo" name="licenseNo" class="form-control" type="text">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Job & Administrative (Sections C, D, E, F, G) -->
+            <div class="form-step" data-step="1">
+              <!-- Section C: Job Details -->
+              <div class="sub-section" data-section="C">
+                <label class="section-header d-block mb-2">C. JOB DETAILS</label>
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="department" class="form-label">DEPARTMENT</label>
+                    <input id="department" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="unitJob" class="form-label">UNIT</label>
+                    <input id="unitJob" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="jobTitleField" class="form-label">JOB TITLE</label>
+                    <input id="jobTitleField" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="specialty" class="form-label">SPECIALTY</label>
+                    <input id="specialty" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="occuGroup" class="form-label">OCCUPATION GROUP</label>
+                    <input id="occuGroup" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="statusJob" class="form-label">STATUS</label>
+                    <input id="statusJob" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="dofa" class="form-label">DOFA</label>
+                    <input id="dofa" class="form-control" type="date">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="doca" class="form-label">DOCA</label>
+                    <input id="doca" class="form-control" type="date">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="assumptionDate" class="form-label">ASSUMPTION DATE</label>
+                    <input id="assumptionDate" class="form-control" type="date">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="gofa" class="form-label">GOFA</label>
+                    <input id="gofa" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="apptType" class="form-label">APPOINTMENT TYPE</label>
+                    <input id="apptType" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="hireDate" class="form-label">HIRE DATE</label>
+                    <input id="hireDate" class="form-control" type="date">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section D: Contract & Supervisor -->
+              <div class="sub-section d-none" data-section="D">
+                <label class="section-header d-block mb-2">D. CONTRACT & SUPERVISOR</label>
+                
+                <div class="row mb-3">
+                  <div class="col-12">
+                    <label class="form-label fw-bold">Contract Details</label>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="contractType" class="form-label">CONTRACT TYPE</label>
+                    <input id="contractType" class="form-control" type="text" placeholder="Permanent / Contract">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="gradeOn" class="form-label">GRADE ON</label>
+                    <input id="gradeOn" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="gradeDate" class="form-label">DATE</label>
+                    <input id="gradeDate" class="form-control" type="month">
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-4 mb-3">
+                    <label for="dateLeaving" class="form-label">DATE LEAVING</label>
+                    <input id="dateLeaving" class="form-control" type="date">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="probation" class="form-label">PROBATION</label>
+                    <input id="probation" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="annualSalaryContract" class="form-label">ANNUAL SALARY</label>
+                    <input id="annualSalaryContract" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-4 mb-3">
+                    <label for="effectiveDate" class="form-label">EFFECTIVE DATE</label>
+                    <input id="effectiveDate" class="form-control" type="date">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="endingDate" class="form-label">ENDING DATE</label>
+                    <input id="endingDate" class="form-control" type="date">
+                  </div>
+                </div>
+
+                <div class="row mt-4 pt-3 border-top">
+                  <div class="col-12 mb-3">
+                    <label class="form-label fw-bold">Supervisor Details</label>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="supervisorStaffNo" class="form-label">STAFF NO.</label>
+                    <input id="supervisorStaffNo" name="supervisorStaffNo" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-8 mb-3">
+                    <label for="supervisorName" class="form-label">NAME</label>
+                    <input id="supervisorName" name="supervisorName" class="form-control" type="text">
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 mb-3">
+                    <label for="supervisorOverseer" class="form-label">OVERSEER</label>
+                    <input id="supervisorOverseer" name="supervisorOverseer" class="form-control" type="text">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section E: Salary Details -->
+              <div class="sub-section d-none" data-section="E">
+                <label class="section-header d-block mb-2">E. SALARY DETAILS</label>
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="jobCategory" class="form-label">JOB CATEGORY</label>
+                    <input id="jobCategory" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="stepSalary" class="form-label">STEP</label>
+                    <input id="stepSalary" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="mechanized" class="form-label">MECHANIZED</label>
+                    <input id="mechanized" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="currentGrade" class="form-label">CURRENT GRADE</label>
+                    <input id="currentGrade" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="basicSalary" class="form-label">BASIC SALARY</label>
+                    <input id="basicSalary" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="level" class="form-label">LEVEL</label>
+                    <input id="level" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="tinNo" class="form-label">TIN NO.</label>
+                    <input id="tinNo" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="salaryCategory" class="form-label">CATEGORY</label>
+                    <input id="salaryCategory" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="annualLevelEntitlement" class="form-label">ANNUAL LEVEL ENTITLEMENT</label>
+                    <input id="annualLevelEntitlement" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="paymentType" class="form-label">PROVIDE FUND DEDUCTION</label>
+                    <input id="paymentType" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="withholdingTax" class="form-label">EXEMPT FROM 2 TIER</label>
+                    <input id="withholdingTax" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="incomeTax" class="form-label">INCOME TAX</label>
+                    <input id="incomeTax" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="susuContribution" class="form-label">SUSU PLUS CONTRIBUTION</label>
+                    <input id="susuContribution" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="ssnit" class="form-label">SSNIT</label>
+                    <input id="ssnit" class="form-control" type="text">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section F: Bank Details -->
+              <div class="sub-section d-none" data-section="F">
+                <label class="section-header d-block mb-2">F. BANK DETAILS</label>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="bankName" class="form-label">BANK NAME</label>
+                    <input id="bankName" name="bankName" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="bankBranch" class="form-label">BANK BRANCH</label>
+                    <input id="bankBranch" name="bankBranch" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="accountsType" class="form-label">ACCOUNTS TYPE</label>
+                    <input id="accountsType" name="accountsType" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="accountsNo" class="form-label">ACCOUNTS NO.</label>
+                    <input id="accountsNo" name="accountsNo" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="accountsName" class="form-label">ACCOUNTS NAME</label>
+                    <input id="accountsName" name="accountsName" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="accountsLocation" class="form-label">LOCATION</label>
+                    <input id="accountsLocation" name="accountsLocation" class="form-control" type="text">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section G: User Accounts -->
+              <div class="sub-section d-none" data-section="G">
+                <label class="section-header d-block mb-2">G. USER ACCOUNTS</label>
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="userName" class="form-label">USER NAME</label>
+                    <input id="userName" name="userName" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="userPassword" class="form-label">PASSWORD</label>
+                    <input id="userPassword" name="userPassword" class="form-control" type="password">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="userConfirmed" class="form-label">CONFIRMED</label>
+                    <input id="userConfirmed" name="userConfirmed" class="form-control" type="text">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="userRole" class="form-label">ROLE</label>
+                    <input id="userRole" name="userRole" class="form-control" type="text">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="fingerPrintId" class="form-label">FINGER PRINT ID</label>
+                    <input id="fingerPrintId" name="fingerPrintId" class="form-control" type="text">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Professional (Sections H, I, J, K, L) -->
+            <div class="form-step" data-step="2">
+              <!-- Section H: Family Details -->
+              <div class="sub-section" data-section="H">
+                <label class="section-header d-block mb-2">H. FAMILY DETAILS</label>
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm">
+                    <thead class="table-light">
+                      <tr>
+                        <th style="width: 10%;">NO.</th>
+                        <th style="width: 15%;">NAME</th>
+                        <th style="width: 12%;">RELATIONSHIP</th>
+                        <th style="width: 15%;">OCCUPATION</th>
+                        <th style="width: 12%;">DOB</th>
+                        <th style="width: 15%;">PLACE OF BIRTH</th>
+                        <th style="width: 12%;">TELL NO.</th>
+                        <th style="width: 15%;">ADDRESS</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1.</td>
+                        <td><input name="fam1_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam1_relationship" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam1_occupation" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam1_dob" class="form-control form-control-sm" type="date"></td>
+                        <td><input name="fam1_pob" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam1_phone" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="fam1_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td>2.</td>
+                        <td><input name="fam2_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam2_relationship" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam2_occupation" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam2_dob" class="form-control form-control-sm" type="date"></td>
+                        <td><input name="fam2_pob" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam2_phone" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="fam2_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td>3.</td>
+                        <td><input name="fam3_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam3_relationship" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam3_occupation" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam3_dob" class="form-control form-control-sm" type="date"></td>
+                        <td><input name="fam3_pob" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam3_phone" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="fam3_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td>4.</td>
+                        <td><input name="fam4_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam4_relationship" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam4_occupation" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam4_dob" class="form-control form-control-sm" type="date"></td>
+                        <td><input name="fam4_pob" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam4_phone" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="fam4_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                       <tr>
+                        <td>5.</td>
+                        <td><input name="fam5_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam5_relationship" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam5_occupation" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam5_dob" class="form-control form-control-sm" type="date"></td>
+                        <td><input name="fam5_pob" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="fam5_phone" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="fam5_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Section I: Language -->
+              <div class="sub-section d-none" data-section="I">
+                <label class="section-header d-block mb-2">I. LANGUAGE</label>
+                <div class="table-responsive">
+                  <table class="table table-sm table-bordered">
+                    <thead class="table-light">
+                      <tr>
+                        <th style="width: 50%;">LANGUAGE</th>
+                        <th style="width: 50%;">PROFICIENCY LEVEL</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input name="lang1" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="lang1_prof" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td><input name="lang2" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="lang2_prof" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td><input name="lang3" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="lang3_prof" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Section J: Professional History -->
+              <div class="sub-section d-none" data-section="J">
+                <label class="section-header d-block mb-2">J. PROFESSIONAL HISTORY</label>
+                <div class="table-responsive">
+                  <table class="table table-sm table-bordered">
+                    <thead class="table-light">
+                      <tr>
+                        <th>NAME OF PROFESSION</th>
+                        <th>FROM (MONTH/YEAR)</th>
+                        <th>TO (MONTH/YEAR)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input name="prof1" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="prof1_from" type="month" class="form-control form-control-sm"></td>
+                        <td><input name="prof1_to" type="month" class="form-control form-control-sm"></td>
+                      </tr>
+                      <tr>
+                        <td><input name="prof2" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="prof2_from" type="month" class="form-control form-control-sm"></td>
+                        <td><input name="prof2_to" type="month" class="form-control form-control-sm"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Section K: Employment History -->
+              <div class="sub-section d-none" data-section="K">
+                <label class="section-header d-block mb-2">K. EMPLOYMENT HISTORY</label>
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered" id="employmentTable">
+                    <thead class="table-light">
+                      <tr>
+                        <th>ORGANIZATION NAME</th>
+                        <th>JOB TITLE</th>
+                        <th>ANNUAL SALARY</th>
+                        <th>DATE FROM</th>
+                        <th>DATE TO</th>
+                        <th style="width:80px">ACTIONS</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                  </table>
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm" id="addEmploymentRow">Add New Row</button>
+              </div>
+
+              <!-- Section L: Qualification -->
+              <div class="sub-section d-none" data-section="L">
+                <label class="section-header d-block mb-2">L. QUALIFICATION</label>
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Name of School</th>
+                        <th style="width:100px">From (Year)</th>
+                        <th style="width:100px">To (Year)</th>
+                        <th style="width:150px">Certificate Obtained</th>
+                        <th style="width:120px">Certificate No.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input name="qual1_school" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="qual1_from" class="form-control form-control-sm" type="number" min="1900" max="2100" placeholder="YYYY"></td>
+                        <td><input name="qual1_to" class="form-control form-control-sm" type="number" min="1900" max="2100" placeholder="YYYY"></td>
+                        <td><input name="qual1_cert" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="qual1_cert_no" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td><input name="qual2_school" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="qual2_from" class="form-control form-control-sm" type="number" min="1900" max="2100" placeholder="YYYY"></td>
+                        <td><input name="qual2_to" class="form-control form-control-sm" type="number" min="1900" max="2100" placeholder="YYYY"></td>
+                        <td><input name="qual2_cert" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="qual2_cert_no" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: References & Other (Sections M & N) -->
+            <div class="form-step" data-step="3">
+              <!-- Section M: Referees -->
+              <!-- Section M: Referees -->
+              <div class="sub-section" data-section="M">
+                <label class="section-header d-block mb-2">M. REFEREES</label>
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm">
+                    <thead class="table-light">
+                      <tr>
+                        <th style="width: 5%;"></th>
+                        <th style="width: 20%;">Name</th>
+                        <th style="width: 15%;">Occupation</th>
+                        <th style="width: 15%;">Tell No.</th>
+                        <th style="width: 20%;">Email</th>
+                        <th style="width: 25%;">Address</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1.</td>
+                        <td><input name="ref1_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="ref1_occ" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="ref1_tel" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="ref1_email" class="form-control form-control-sm" type="email"></td>
+                        <td><input name="ref1_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td>2.</td>
+                        <td><input name="ref2_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="ref2_occ" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="ref2_tel" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="ref2_email" class="form-control form-control-sm" type="email"></td>
+                        <td><input name="ref2_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                      <tr>
+                        <td>3.</td>
+                        <td><input name="ref3_name" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="ref3_occ" class="form-control form-control-sm" type="text"></td>
+                        <td><input name="ref3_tel" class="form-control form-control-sm" type="tel"></td>
+                        <td><input name="ref3_email" class="form-control form-control-sm" type="email"></td>
+                        <td><input name="ref3_address" class="form-control form-control-sm" type="text"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Section N: Other Information -->
+              <div class="sub-section d-none" data-section="N">
+                <label class="section-header d-block mb-2">N. OTHER INFORMATION</label>
+                
+                <!-- a. Work permit Details -->
+                <div class="mb-4 border-bottom pb-3">
+                  <h6 class="fw-bold">a. Work permit Details</h6>
+                  <div class="row">
+                    <div class="col-md-6 mb-2">
+                       <label class="form-label">1. Work permit</label>
+                       <input class="form-control form-control-sm" name="wp_permit" type="text">
+                    </div>
+                    <div class="col-md-6 mb-2">
+                       <label class="form-label">Work Permit ID.</label>
+                       <input class="form-control form-control-sm" name="wp_id" type="text">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">Place of Issue</label>
+                       <input class="form-control form-control-sm" name="wp_place_issue" type="text">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">Duration (Days)</label>
+                       <input class="form-control form-control-sm" name="wp_duration" type="number">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">EXPIRE Date</label>
+                       <input class="form-control form-control-sm" name="wp_expire" type="date">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- b. Passport Details -->
+                <div class="mb-4 border-bottom pb-3">
+                  <h6 class="fw-bold">b. Passport Details</h6>
+                  <div class="row">
+                    <div class="col-md-3 mb-2">
+                       <label class="form-label">1. Has Passport? Y/N</label>
+                       <select class="form-select form-select-sm" name="pp_has">
+                         <option value="">Select...</option>
+                         <option value="Y">Yes</option>
+                         <option value="N">No</option>
+                       </select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">2. Passport No.</label>
+                       <input class="form-control form-control-sm" name="pp_no" type="text">
+                    </div>
+                    <div class="col-md-5 mb-2">
+                       <label class="form-label">3. Passport issued date</label>
+                       <input class="form-control form-control-sm" name="pp_issued" type="date">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">4. Passport Expires date</label>
+                       <input class="form-control form-control-sm" name="pp_expires" type="date">
+                    </div>
+                    <div class="col-md-8 mb-2">
+                       <label class="form-label">5. Place of issue</label>
+                       <input class="form-control form-control-sm" name="pp_place_issue" type="text">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- c. Past History -->
+                <div class="mb-4 border-bottom pb-3">
+                  <h6 class="fw-bold">c. Past History</h6>
+                  <div class="mb-2">
+                    <label class="form-label">1. Have been convicted in any civil or military court?</label>
+                    <input class="form-control form-control-sm" name="ph_convicted" type="text">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">2. Are you bonded to serve in any other capacity?</label>
+                    <input class="form-control form-control-sm" name="ph_bonded" type="text">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">3. Have you suffered from any Physical disability?</label>
+                    <input class="form-control form-control-sm" name="ph_disability" type="text">
+                  </div>
+                </div>
+
+                <!-- d. Visa Details -->
+                <div class="mb-4 border-bottom pb-3">
+                  <h6 class="fw-bold">d. Visa Details</h6>
+                  <div class="row">
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">1. Have Visa</label>
+                       <input class="form-control form-control-sm" name="visa_have" type="text">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">2. Visa No.</label>
+                       <input class="form-control form-control-sm" name="visa_no" type="text">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">3. Visa Type</label>
+                       <input class="form-control form-control-sm" name="visa_type" type="text">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">4. Valid from</label>
+                       <input class="form-control form-control-sm" name="visa_valid_from" type="date">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">5. Expiry Date</label>
+                       <input class="form-control form-control-sm" name="visa_expiry" type="date">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                       <label class="form-label">6. Place of Issue</label>
+                       <input class="form-control form-control-sm" name="visa_place_issue" type="text">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Additional Info -->
+                 <div class="row mb-5">
+                    <div class="col-md-6 mb-3">
+                       <label class="form-label">Professional Registration (s) No. /PIN (If Any).</label>
+                       <input class="form-control" name="prof_reg_no" type="text">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                       <label class="form-label">Specialty.</label>
+                       <input class="form-control" name="prof_specialty" type="text">
+                    </div>
+                 </div>
+
+                 <!-- Signature Section -->
+                 <div class="row mt-5">
+                    <div class="col-md-1 d-flex align-items-end">
+                       <div style="writing-mode: vertical-rl; transform: rotate(180deg);" class="fw-bold small text-muted">SIGNATURE OF CHIEF EXECUTIVE/REP.</div>
+                    </div>
+                    <div class="col-md-11 border-start ps-3">
+                       <p class="small text-muted mb-4">NB: Any addition or changes to the above information should be made in writing to the Chief Executive</p>
+                       <div class="border-bottom border-dark mb-2" style="height: 40px;"></div>
+                       <small class="text-muted">Signature</small>
+                    </div>
+                 </div>
+              </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div class="d-flex justify-content-between mt-3">
+              <button type="button" class="btn btn-outline-secondary" id="prevBtn">Previous</button>
+              <div>
+                <button type="button" class="btn btn-secondary me-2" id="saveDraft">Save Draft</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center text-muted py-4">
+      <div class="container">© Komfo Anokye Teaching Hospital</div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title text-success" id="successModalLabel">Success</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Your application has been successfully submitted to KATH HR Department
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation script for multi-step form -->
+    <script>
+      (function(){
+        const steps = Array.from(document.querySelectorAll('.form-step'));
+        const total = steps.length;
+        let current = 0;
+
+        const progress = document.getElementById('form-progress');
+        const currentStepEl = document.getElementById('current-step');
+        const totalStepsEl = document.getElementById('total-steps');
+        const stepTitle = document.getElementById('step-title');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const form = document.getElementById('personal-records-form');
+
+        const titles = ['Personal Information', 'Job & Administrative', 'Professional Details', 'References & Other'];
+
+        // Employment table utilities
+        const empTableBody = document.querySelector('#employmentTable tbody');
+        const addEmploymentRowBtn = document.getElementById('addEmploymentRow');
+        const subsectionNav = document.getElementById('subsectionNav');
+
+        function showSubSection(stepEl, sectionCode){
+          const subs = Array.from(stepEl.querySelectorAll('.sub-section'));
+          subs.forEach(sub=>{
+            if(sub.dataset.section === sectionCode){
+              sub.classList.remove('d-none');
+            } else {
+              sub.classList.add('d-none');
+            }
+          });
+          const btns = subsectionNav.querySelectorAll('button[data-section]');
+          btns.forEach(b=> b.classList.toggle('active', b.dataset.section===sectionCode));
+        }
+
+        function buildSubsectionNav(stepIndex){
+          subsectionNav.innerHTML = '';
+          const stepEl = steps[stepIndex];
+          if(!stepEl) return;
+          const subs = Array.from(stepEl.querySelectorAll('.sub-section'));
+          if(subs.length <= 1) return;
+          subs.forEach((sub, i)=>{
+            const code = sub.dataset.section || String(i);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-sm btn-outline-secondary me-2 mb-2';
+            btn.textContent = code;
+            btn.dataset.section = code;
+            btn.addEventListener('click', ()=> showSubSection(stepEl, code));
+            subsectionNav.appendChild(btn);
+          });
+        }
+
+        function escapeHtml(s){
+          return (s===undefined || s===null) ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+        }
+
+        function createEmploymentRow(data){
+          data = data || {};
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><input name="employer_org" class="form-control form-control-sm" value="${escapeHtml(data.org||'')}"></td>
+            <td><input name="employer_title" class="form-control form-control-sm" value="${escapeHtml(data.title||'')}"></td>
+            <td><input name="employer_salary" class="form-control form-control-sm" value="${escapeHtml(data.salary||'')}"></td>
+            <td><input name="employer_from" type="month" class="form-control form-control-sm" value="${escapeHtml(data.from||'')}"></td>
+            <td><input name="employer_to" type="month" class="form-control form-control-sm" value="${escapeHtml(data.to||'')}"></td>
+            <td><button type="button" class="btn btn-sm btn-danger remove-row">Delete</button></td>
+          `;
+          empTableBody.appendChild(tr);
+          return tr;
+        }
+
+        function resetEmploymentTable(){
+          empTableBody.innerHTML = '';
+          createEmploymentRow();
+        }
+
+        addEmploymentRowBtn.addEventListener('click', ()=> createEmploymentRow());
+        empTableBody.addEventListener('click', (e)=>{
+          if(e.target.classList.contains('remove-row')){
+            const row = e.target.closest('tr');
+            if(row) row.remove();
+          }
+        });
+
+        resetEmploymentTable();
+
+        function showStep(index){
+          steps.forEach((s,i)=> s.classList.toggle('active', i===index));
+          current = index;
+          const pct = Math.round(((index+1)/total)*100);
+          progress.style.width = pct + '%';
+          progress.setAttribute('aria-valuenow', pct);
+          currentStepEl.textContent = index+1;
+          totalStepsEl.textContent = total;
+          stepTitle.textContent = titles[index] || '';
+          prevBtn.disabled = index===0;
+          nextBtn.textContent = (index===total-1) ? 'Submit' : 'Next';
+          if(index===total-1){
+            nextBtn.classList.remove('btn-primary');
+            nextBtn.classList.add('btn-submit','btn-lg','custom-large');
+          } else {
+            nextBtn.classList.remove('btn-submit','btn-lg','custom-large');
+            nextBtn.classList.add('btn-primary');
+          }
+
+          buildSubsectionNav(index);
+          const stepEl = steps[index];
+          const firstSub = stepEl.querySelector('.sub-section');
+          if(firstSub) showSubSection(stepEl, firstSub.dataset.section || firstSub.getAttribute('data-section'));
+        }
+
+        prevBtn.addEventListener('click', ()=>{
+          if(current>0) showStep(current-1);
+        });
+
+        nextBtn.addEventListener('click', ()=>{
+          if(current < total-1){
+            showStep(current+1);
+            return;
+          }
+          form.requestSubmit();
+        });
+
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+
+          const requiredEls = Array.from(form.querySelectorAll('[required]'));
+          let firstInvalid = null;
+          requiredEls.forEach(el => {
+            const tag = el.tagName.toLowerCase();
+            let value = '';
+            if(tag === 'input' || tag === 'textarea' || tag === 'select'){
+              value = (el.value || '').toString().trim();
+            }
+            if(!value){
+              el.classList.add('is-invalid');
+              if(!firstInvalid) firstInvalid = el;
+            } else {
+              el.classList.remove('is-invalid');
+            }
+          });
+
+          if(firstInvalid){
+            firstInvalid.focus();
+            return;
+          }
+
+          const fd = new FormData(form);
+          const data = {};
+          for(const [k,v] of fd.entries()){
+            if(data[k] !== undefined){
+              if(!Array.isArray(data[k])) data[k] = [data[k]];
+              data[k].push(v);
+            } else {
+              data[k] = v;
+            }
+          }
+          console.log('Application data:', JSON.stringify(data, null, 2));
+
+          const modalEl = document.getElementById('successModal');
+          const modal = new bootstrap.Modal(modalEl);
+          modal.show();
+
+          modalEl.addEventListener('hidden.bs.modal', ()=>{
+            form.reset();
+            resetEmploymentTable();
+            showStep(0);
+          }, { once: true });
+        });
+
+        showStep(0);
+      })();
+    </script>
+
+    <!-- Bootstrap 5 JS bundle (Popper included) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

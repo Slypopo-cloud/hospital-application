@@ -1,0 +1,75 @@
+/* KATH application site — medical theme (blues & whites) */
+:root{
+  --kath-blue: #0b5ed7;
+  --kath-dark: #073b8a;
+  --muted: #6c757d;
+}
+
+body{
+  background:#f5f8fb;
+  color:#1f2937;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.navbar-brand img{ border-radius:6px; background:#fff; padding:4px; box-shadow:0 1px 2px rgba(11,94,215,0.08);} 
+
+.text-primary{ color: var(--kath-blue) !important; }
+
+.card{ border:0; }
+
+.btn-primary{ background:var(--kath-blue); border-color:var(--kath-blue); }
+.btn-primary:hover{ background:var(--kath-dark); border-color:var(--kath-dark); }
+
+.footer{ color:var(--muted); }
+
+/* Layout */
+@media (min-width: 992px){ main.container{ max-width: 900px; } }
+
+/* Multi-step form styles */
+.form-step{ display:none; }
+.form-step.active{ display:block; }
+
+.progress{ background: #e9f2ff; }
+.progress-bar{ background: linear-gradient(90deg, var(--kath-blue), var(--kath-dark)); }
+
+/* smaller touch for nav buttons on small screens */
+@media (max-width: 576px){
+  .d-flex.gap-2 .btn{ width:100%; }
+}
+
+/* Card look for the form */
+.card{
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 20px rgba(16,24,40,0.06);
+  background: #ffffff;
+}
+
+/* Section headers */
+.section-header, .card-title{
+  color: var(--kath-blue) !important;
+  font-weight: 700;
+}
+
+/* Input focus effect */
+.form-control:focus, .form-select:focus, .form-check-input:focus{
+  border-color: var(--kath-blue);
+  box-shadow: 0 0 0 0.2rem rgba(11,94,215,0.12);
+  outline: none;
+}
+
+/* Large green submit button */
+.btn-submit{
+  background: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+.btn-submit:hover{ background:#146c43; border-color:#146c43; }
+
+/* ensure large size when needed */
+.btn-lg.custom-large{ padding:.75rem 1.25rem; font-size:1.05rem; }
+
+/* Table cell alignment for small admin tables */
+.table-responsive table th,
+.table-responsive table td{
+  vertical-align: middle;
+}
